@@ -16,4 +16,6 @@ docker build --platform linux/amd64 -t noctnode-cuda:local .
 
 ## Publish
 
+Publishing from this repository requires **Write** access for its GitHub Actions workflow on the matching GHCR package. You can build locally without this permission.
+
 Set a new version in [tag](tag), update the example above and run **Publish image** from the Actions tab on `main`. The workflow checks the version before publishing. Existing versions are kept for reproducible deployments.
