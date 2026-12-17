@@ -1,0 +1,49 @@
+name: Publish image
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency: publish
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      IMAGE: ghcr.io/lumina55-ai/noctnode-cuda
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check version availability
+        run: |
+          set -euo pipefail
+          tag=$(cat tag)
+          [[ "$tag" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$ ]]
+          package=${IMAGE#ghcr.io/}
+          token=$(curl -fsS "https://ghcr.io/token?service=ghcr.io&scope=repository:$package:pull" | jq -er .token)
+          status=$(curl -sS -o "$RUNNER_TEMP/manifest.json" -w '%{http_code}' \
+            -H "Authorization: Bearer $token" \
+            -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json, application/vnd.docker.distribution.manifest.list.v2+json' \
+            "https://ghcr.io/v2/$package/manifests/$tag")
+          [[ "$status" == 404 ]] && jq -e '.errors | length > 0 and all(.[]; .code == "MANIFEST_UNKNOWN" or .code == "NAME_UNKNOWN")' "$RUNNER_TEMP/manifest.json" || {
+            echo "::error::Expected an unused version, got HTTP $status for $IMAGE:$tag"
+            exit 1
+          }
+          echo "REF=$IMAGE:$tag" >> "$GITHUB_ENV"
+      - name: Make room for GPU layers
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache
+      - name: Build and check
+        run: |
+          docker build --pull --platform linux/amd64 --provenance=false -t "$REF" .
+          docker run --rm --entrypoint python "$REF" -c 'import shutil; assert shutil.which("nvcc")'
+      - name: Publish to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$REF"
