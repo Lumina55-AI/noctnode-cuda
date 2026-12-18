@@ -3,7 +3,6 @@
   "description": "Build and run CUDA applications with nvcc and Python.",
   "icon": "nvidia",
   "kind": "gpu",
-  "check": "cuda",
   "versions": [
     {
       "tag": "13.2.1-py312-ubuntu24.04-r2",
