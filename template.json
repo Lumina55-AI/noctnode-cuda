@@ -1,0 +1,14 @@
+{
+  "name": "CUDA",
+  "description": "Build and run CUDA applications with nvcc and Python.",
+  "icon": "nvidia",
+  "kind": "gpu",
+  "check": "cuda",
+  "versions": [
+    {
+      "tag": "13.2.1-py312-ubuntu24.04-r2",
+      "cuda": "13.2",
+      "min_driver_branch": 595
+    }
+  ]
+}

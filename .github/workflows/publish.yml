@@ -22,7 +22,7 @@ jobs:
       - name: Check version availability
         run: |
           set -euo pipefail
-          tag=$(cat tag)
+          tag=$(jq -er '.versions[0].tag | strings' template.json)
           [[ "$tag" =~ ^[a-zA-Z0-9][a-zA-Z0-9._-]{0,127}$ ]]
           package=${IMAGE#ghcr.io/}
           token=$(curl -fsS "https://ghcr.io/token?service=ghcr.io&scope=repository:$package:pull" | jq -er .token)
