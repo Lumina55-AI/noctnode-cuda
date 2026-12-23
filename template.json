@@ -5,6 +5,16 @@
   "kind": "gpu",
   "versions": [
     {
+      "tag": "13.2.1-py312-ubuntu24.04-r4",
+      "cuda": "13.2",
+      "min_driver_branch": 595
+    },
+    {
+      "tag": "12.8.2-py312-ubuntu24.04-r2",
+      "cuda": "12.8",
+      "min_driver_branch": 570
+    },
+    {
       "tag": "13.2.1-py312-ubuntu24.04-r3",
       "cuda": "13.2",
       "min_driver_branch": 595

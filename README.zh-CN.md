@@ -8,8 +8,8 @@
 
 | 镜像版本 | CUDA Toolkit（含 `nvcc`） | 最低驱动 | 基础系统 |
 | --- | --- | --- | --- |
-| `13.2.1-py312-ubuntu24.04-r3` | 完整 CUDA Toolkit 13.2.1（含 `nvcc`） | NVIDIA R595+ | Ubuntu 24.04 · x86-64 · GPU（推荐） |
-| `12.8.2-py312-ubuntu24.04-r1` | 完整 CUDA Toolkit 12.8.2（含 `nvcc`） | NVIDIA R570+ | Ubuntu 24.04 · x86-64 · GPU |
+| `13.2.1-py312-ubuntu24.04-r4` | 完整 CUDA Toolkit 13.2.1（含 `nvcc`） | NVIDIA R595+ | Ubuntu 24.04 · x86-64 · GPU（推荐） |
+| `12.8.2-py312-ubuntu24.04-r2` | 完整 CUDA Toolkit 12.8.2（含 `nvcc`） | NVIDIA R570+ | Ubuntu 24.04 · x86-64 · GPU |
 
 两个版本均包含位于 `/usr/local/cuda/bin` 的**完整 CUDA Toolkit 与 `nvcc`**，以及 GCC/G++、Make、`pkg-config`、Python 3.12（含开发头文件、`pip`、`venv`）、Git、Git LFS、`curl`、`wget`、`rsync`、Vim、nano、`tmux`、`less`、`jq`、`htop`、`nvtop`、`file`、`zip`、`unzip`、`procps`、`iproute2` 和 DNS 工具（`dig`）。未预装 PyTorch 等深度学习框架。
 

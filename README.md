@@ -8,8 +8,8 @@
 
 | Version | CUDA Toolkit (`nvcc`) | Min NVIDIA Driver | Base OS |
 | --- | --- | --- | --- |
-| `13.2.1-py312-ubuntu24.04-r3` | Full CUDA Toolkit 13.2.1 (`nvcc`) | R595+ | Ubuntu 24.04 · x86-64 · GPU (recommended) |
-| `12.8.2-py312-ubuntu24.04-r1` | Full CUDA Toolkit 12.8.2 (`nvcc`) | R570+ | Ubuntu 24.04 · x86-64 · GPU |
+| `13.2.1-py312-ubuntu24.04-r4` | Full CUDA Toolkit 13.2.1 (`nvcc`) | R595+ | Ubuntu 24.04 · x86-64 · GPU (recommended) |
+| `12.8.2-py312-ubuntu24.04-r2` | Full CUDA Toolkit 12.8.2 (`nvcc`) | R570+ | Ubuntu 24.04 · x86-64 · GPU |
 
 Both versions include the **full CUDA Toolkit and `nvcc`** under `/usr/local/cuda/bin`, GCC/G++, Make, `pkg-config`, Python 3.12 with headers, `pip`, `venv`, Git, Git LFS, `curl`, `wget`, `rsync`, Vim, nano, `tmux`, `less`, `jq`, `htop`, `nvtop`, `file`, `zip`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). Deep learning frameworks such as PyTorch are not preinstalled.
 

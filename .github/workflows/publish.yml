@@ -117,6 +117,17 @@ jobs:
           docker build --pull --platform linux/amd64 --provenance=false -f "$DOCKERFILE" -t "$ref" "$CONTEXT"
           test "$(docker image inspect -f '{{.Os}}/{{.Architecture}}' "$ref")" = "linux/amd64"
           test "$(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.source"}}' "$ref")" = "https://github.com/$GITHUB_REPOSITORY"
+          docker run --rm --network none --entrypoint bash "$ref" -ec '
+            test -x /usr/sbin/sshd
+            test -d /etc/ssh/sshd_config.d
+            if compgen -G "/etc/ssh/ssh_host_*" >/dev/null; then
+              echo "Image contains SSH host keys" >&2
+              exit 1
+            fi
+            mkdir -p /run/sshd
+            ssh-keygen -A >/dev/null
+            /usr/sbin/sshd -t
+          '
           docker run --rm --network none -i --user 1000:1000 -e HOME=/tmp -e TAG="$TAG" --entrypoint bash "$ref" -seu <<'CHECK'
           for tool in bash sudo chpasswd sed base64 git curl wget ssh vim nano tmux less jq htop file unzip ps ip dig; do
             command -v "$tool" >/dev/null
