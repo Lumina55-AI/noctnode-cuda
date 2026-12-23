@@ -4,23 +4,23 @@
 
 <h1 align="center">NoctNode CUDA</h1>
 
-<p align="center">Compile CUDA C++ kernels and native extensions with CUDA Toolkit 13.2.1.</p>
+<p align="center">Compile CUDA C++ kernels and native GPU extensions with the full CUDA Toolkit and Python 3.12.</p>
 
-| Environment | Details |
-| --- | --- |
-| Version | `13.2.1-py312-ubuntu24.04-r2` |
-| Platform | Ubuntu 24.04 · x86-64 · GPU |
-| Toolchain | CUDA Toolkit 13.2.1 · `nvcc` · GCC/G++ · Make · pkg-config |
-| Python | 3.12 · development headers · pip · venv |
-| Utilities | Git, Git LFS, rsync, tmux, htop, nvtop |
+| Version | CUDA Toolkit (`nvcc`) | Min NVIDIA Driver | Base OS |
+| --- | --- | --- | --- |
+| `13.2.1-py312-ubuntu24.04-r3` | Full CUDA Toolkit 13.2.1 (`nvcc`) | R595+ | Ubuntu 24.04 · x86-64 · GPU (recommended) |
+| `12.8.2-py312-ubuntu24.04-r1` | Full CUDA Toolkit 12.8.2 (`nvcc`) | R570+ | Ubuntu 24.04 · x86-64 · GPU |
 
-Choose a **GPU** plan. Under **Preinstalled environment**, select **CUDA** and check the version shown above. Once the instance is running, open the web terminal or connect over SSH.
+Both versions include the **full CUDA Toolkit and `nvcc`** under `/usr/local/cuda/bin`, GCC/G++, Make, `pkg-config`, Python 3.12 with headers, `pip`, `venv`, Git, Git LFS, `curl`, `wget`, `rsync`, Vim, nano, `tmux`, `less`, `jq`, `htop`, `nvtop`, `file`, `zip`, `unzip`, `procps`, `iproute2`, and DNS utilities (`dig`). Deep learning frameworks such as PyTorch are not preinstalled.
 
-## Compile a kernel on the GPU instance
+Choose a **GPU** plan. Under **Preinstalled environment**, select **CUDA** and pick the version that matches your toolkit and driver needs. Once the instance is running, open the web terminal or connect over SSH.
 
-`nvcc --version` checks the compiler. The next commands build for the GPU visible to the instance, run a single thread on it, and read the result back on the CPU.
+## Compile and run a CUDA kernel
+
+Add `/usr/local/cuda/bin` to `PATH` explicitly so `nvcc` works in any SSH shell. The example compiles for the visible GPU, runs one thread on it, and verifies the result on the CPU.
 
 ```bash
+export PATH="/usr/local/cuda/bin:$PATH"
 nvcc --version
 work=$(mktemp -d /home/work/cuda-demo.XXXXXX)
 cat > "$work/multiply.cu" <<'CU'
@@ -49,16 +49,14 @@ CU
 nvcc -arch=native "$work/multiply.cu" -o "$work/multiply" && "$work/multiply"
 ```
 
-A successful run prints `GPU result = 42`. The source and executable are in `$work`.
+Expect `GPU result = 42`. The source file and compiled binary are saved under `$work`.
 
 ## Troubleshooting
 
-**The compiler works but the kernel fails**
+**`nvcc: command not found`?** Run `export PATH="/usr/local/cuda/bin:$PATH"` or call `/usr/local/cuda/bin/nvcc` directly.
 
-Run `nvidia-smi` to check whether the instance can see a GPU. If you moved the executable from another GPU, recompile the source on this instance with `nvcc -arch=native`.
+**The compiler works but the kernel fails?** Run `nvidia-smi` to confirm the instance sees a GPU. Recompile with `nvcc -arch=native` if moving binaries across GPU generations.
 
-**An extension cannot find `torch`**
-
-PyTorch is not preinstalled. Choose the PyTorch template if your extension needs `torch.utils.cpp_extension`.
+**`pip` reports `externally-managed-environment`?** Create a virtual environment in your project folder under `/home/work` (`python -m venv .venv && source .venv/bin/activate`) before running `python -m pip install`. If your extension needs `torch.utils.cpp_extension`, choose the PyTorch template.
 
 > Save your work in `/home/work` and back it up outside the instance before destroying it. Closing the terminal leaves the instance running and billable.

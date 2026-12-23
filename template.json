@@ -1,9 +1,19 @@
 {
   "name": "CUDA",
-  "description": "Build and run CUDA applications with nvcc and Python.",
+  "description": "Build and run CUDA 13.2 or 12.8 applications with nvcc and Python 3.12.",
   "icon": "nvidia",
   "kind": "gpu",
   "versions": [
+    {
+      "tag": "13.2.1-py312-ubuntu24.04-r3",
+      "cuda": "13.2",
+      "min_driver_branch": 595
+    },
+    {
+      "tag": "12.8.2-py312-ubuntu24.04-r1",
+      "cuda": "12.8",
+      "min_driver_branch": 570
+    },
     {
       "tag": "13.2.1-py312-ubuntu24.04-r2",
       "cuda": "13.2",

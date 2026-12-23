@@ -4,12 +4,9 @@ ENV LANG=C.UTF-8
 
 RUN apt-get update \
  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
-      sudo ca-certificates curl wget git git-lfs openssh-client rsync \
-      bash-completion less vim nano htop nvtop tmux zip unzip \
-      build-essential pkg-config \
-      python3 python3-dev python3-pip python3-venv python-is-python3 \
+      ca-certificates sudo git curl wget openssh-client vim nano tmux less jq htop file unzip procps iproute2 bind9-dnsutils iputils-ping git-lfs rsync bash-completion nvtop zip build-essential pkg-config python3 python3-dev python3-pip python3-venv python-is-python3 \
  && rm -rf /var/lib/apt/lists/* \
- && rm -f /usr/lib/python3.*/EXTERNALLY-MANAGED \
- && nvcc --version && python --version && sudo --version >/dev/null
+ && test -f /usr/lib/python3.12/EXTERNALLY-MANAGED \
+ && /usr/local/cuda/bin/nvcc --version && python --version && sudo --version >/dev/null && test -r /etc/skel/.bashrc
 
 LABEL org.opencontainers.image.source="https://github.com/Lumina55-AI/noctnode-cuda"

@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "13.2.1-py312-ubuntu24.04-r3",
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  {
+    "tag": "12.8.2-py312-ubuntu24.04-r1",
+    "dockerfile": "variants/12.8/Dockerfile",
+    "context": "."
+  }
+]
